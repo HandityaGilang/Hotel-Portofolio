@@ -1,0 +1,74 @@
+[
+  {
+    "file": "assets/fonts/dm-serif-display-fdf61e20.woff2",
+    "url": "https://media.prettysites.io/products/mare-residences/v1/assets/fonts/dm-serif-display-fdf61e20.woff2",
+    "bytes": 24744,
+    "sha256": "fdf61e20fd2c0108e0ea28da4daca0035205b4b7fc031a3974b865b704de160a"
+  },
+  {
+    "file": "assets/fonts/inter-3100e775.woff2",
+    "url": "https://media.prettysites.io/products/mare-residences/v1/assets/fonts/inter-3100e775.woff2",
+    "bytes": 48256,
+    "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+  },
+  {
+    "file": "assets/bali-dawn.webp",
+    "bytes": 443648,
+    "sha256": "86758e07e89f5a3aa9114e6516ee41baa635b10db5a0470e686235757c662aff"
+  },
+  {
+    "file": "assets/bali-day.webp",
+    "bytes": 502222,
+    "sha256": "ae1b6967e1da43a5b059ca2e1b6f886ddce470a752cd318cf426051095aebdae"
+  },
+  {
+    "file": "assets/bali-gold.webp",
+    "bytes": 477384,
+    "sha256": "7fd33eff99d17e414cc8de54191d0540b8c826ad124df544a5eef564bf48c230"
+  },
+  {
+    "file": "assets/bali-night.webp",
+    "bytes": 485874,
+    "sha256": "395477a998881afa17a152868dc8dec991843bcf02eaceb1e502c88fff883aee"
+  },
+  {
+    "file": "assets/breakfast.webp",
+    "bytes": 268578,
+    "sha256": "7ebc69408be196ba6d8830a3677ff6174dc28af45b1d28f05b2ea3b67c507054"
+  },
+  {
+    "file": "assets/gym.webp",
+    "bytes": 226146,
+    "sha256": "17cc60344d6e1b990ea3c82155ff53b25edee489be070e5ca91afa609b9c14f4"
+  },
+  {
+    "file": "assets/bar.webp",
+    "bytes": 245108,
+    "sha256": "c7508e87c8ddbb8f3c3e9f40e41c3251849c8a3e9925f3f074b7ff2c3f77772a"
+  },
+  {
+    "file": "assets/beach.webp",
+    "bytes": 287674,
+    "sha256": "7a9804ff2bb53320a96150e3622cb223b23073801f15eb7f01d92b55c034190b"
+  },
+  {
+    "file": "assets/friends.webp",
+    "bytes": 96510,
+    "sha256": "0341e52ec02a0cc8e9aafb1389f0f0f47bd9373ad3e4ffd5a8c519e74f026e77"
+  },
+  {
+    "file": "assets/workout.webp",
+    "bytes": 58266,
+    "sha256": "3aabd88923be4515be394a97fb93b1a1287ffdb9f9512bdb16518eae16a54e4a"
+  },
+  {
+    "file": "assets/shore.webp",
+    "bytes": 113188,
+    "sha256": "7912368483a45849c1c2f102d5e882c68e1b6f0fbadf6daae88f30ebc62ec18b"
+  },
+  {
+    "file": "assets/bartender.webp",
+    "bytes": 70614,
+    "sha256": "7b73401f8200af32e9d7bd6b6131e085637b8936c6a14375045f0c39d7f6cc36"
+  }
+]

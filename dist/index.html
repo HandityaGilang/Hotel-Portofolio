@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sela Bali Hotel · Uluwatu, Bali</title>
+<meta name="description" content="Explore beachfront suites at Sela Bali Hotel in Uluwatu, with breakfast for two, an oceanfront gym, a rooftop pool bar and direct beach access.">
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family: "DM Serif Display"; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/dm-serif-display-fdf61e20.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/inter-3100e775.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/inter-3100e775.woff2) format("woff2"); }
+
+html, body { background: #0e1620; }
+:root {
+  --ink: #0e1620; --sand: #f3ece1; --sea: #2f6f86; --gold: #e8b765;
+  --serif: "DM Serif Display", Georgia, serif; --sans: "Inter", system-ui, sans-serif;
+  --ease: cubic-bezier(.22,1,.36,1);
+  /* building measured on the photos (fractions of 1536 x 1024): left 172px, right 1364px */
+  --bl: .112; --br: .888;
+}
+* { box-sizing: border-box; }
+body { margin: 0; overflow-x: clip; color: var(--sand); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.nav { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; align-items: center; gap: clamp(14px, 2.6vw, 36px); padding: 20px clamp(16px, 3.4vw, 48px); }
+.logo { font: 400 28px/1 var(--serif); text-decoration: none; margin-right: auto; }
+.nav ul { display: flex; gap: clamp(14px, 2.4vw, 32px); list-style: none; margin: 0; padding: 0; font-weight: 500; }
+.nav ul a { text-decoration: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 0; background: var(--sand); color: var(--ink); font-weight: 500; text-decoration: none; cursor: pointer; transition: transform .25s var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn.dark { background: var(--ink); color: var(--sand); }
+
+/* one day on native scroll */
+.day-wrap { position: relative; height: 420svh; }
+.scene { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.shot.day { opacity: var(--o-day, 0); }
+.shot.gold { opacity: var(--o-gold, 0); }
+.shot.dusk { opacity: var(--o-dusk, 0); }
+/* night with the windows lit, revealed from the ground up so the floors light one after another */
+.shot.night { -webkit-mask: linear-gradient(to top, #000 var(--lit, 0%), transparent calc(var(--lit, 0%) + 5%)); mask: linear-gradient(to top, #000 var(--lit, 0%), transparent calc(var(--lit, 0%) + 5%)); }
+.scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(14,22,32,.78), rgba(14,22,32,0) 56%), linear-gradient(rgba(14,22,32,.35), transparent 22%), linear-gradient(transparent 78%, rgba(14,22,32,.55)); }
+/* Keep a strip of sky above the roof, even on wide screens. */
+.scene { --headroom:clamp(64px, 10svh, 96px); --photo-height:calc(100svh - var(--headroom)); }
+.scene .shot { top:var(--headroom); height:var(--photo-height); object-position:center top; }
+.sky-extension { position:absolute; inset:0 0 auto; height:var(--headroom); overflow:hidden; pointer-events:none; }
+.sky-extension .shot { top:100%; transform-origin:center top; transform:scaleY(-1.8); }
+.sky { position:absolute; z-index:1; left:50%; top:var(--headroom); width:max(100%, calc(var(--photo-height) * 1.5)); aspect-ratio:3/2; transform:translateX(-50%); pointer-events:none; }
+.sun-clip { position: absolute; inset: 0; -webkit-mask: var(--sunmask) 0 0 / 100% 100%; mask: var(--sunmask) 0 0 / 100% 100%; }
+.sun { position: absolute; left: calc(var(--sx) * 100%); top: calc(var(--sy) * 100%); width: clamp(30px, 3.4vw, 60px); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); opacity: var(--so, 1);
+  background: radial-gradient(circle, #fffdf4 0 38%, var(--sc) 62%, transparent 72%);
+  box-shadow: 0 0 22px 8px color-mix(in oklab, var(--sc) 75%, transparent); }
+/* the wide glow is not masked (a soft light can spill past the roof line); it dims while the disc is hidden */
+.halo { position: absolute; left: calc(var(--sx) * 100%); top: calc(var(--sy) * 100%); width: 34%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; opacity: calc(var(--so, 1) * var(--ho, 1));
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--sc) 55%, transparent), color-mix(in oklab, var(--sc) 18%, transparent) 45%, transparent); mix-blend-mode: screen; }
+.glint { position: absolute; left: calc(var(--sx) * 100%); top: 91%; width: 5%; height: 9%; transform: translateX(-50%); opacity: var(--go, 0); filter: blur(6px);
+  background: repeating-linear-gradient(transparent 0 6px, color-mix(in oklab, var(--sc) 80%, white) 6px 9px); -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent); }
+/* no seam: at the end of the day the scene fades into the colour of the floor picker */
+.scene::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 30svh; pointer-events: none; opacity: var(--fade, 0); background: linear-gradient(rgba(14,22,32,0), var(--ink) 90%); }
+.copy { position: absolute; z-index: 3; left: clamp(16px, 4vw, 56px); top: 50%; transform: translateY(-50%); width: min(380px, 27vw); }
+.clock {
+  position:absolute; z-index:3; top:clamp(116px,18svh,210px); right:clamp(16px,3.4vw,48px);
+  display:grid; justify-items:center; gap:6px; color:white; padding:13px 17px;
+  background:rgba(9,20,26,.48); backdrop-filter:blur(12px);
+  border:1px solid #ffffff40; border-radius:10px;
+  font:500 10px/1.2 var(--sans); letter-spacing:.16em; text-transform:uppercase;
+}
+#clock { font:400 34px/1 var(--sans); font-variant-numeric:tabular-nums; letter-spacing:.01em; }
+/* all four lines share one grid cell, so the block is as tall as the longest one and the button never overlaps */
+.lines { display: grid; margin-top: 22px; }
+.line { grid-area: 1 / 1; opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .8s var(--ease); }
+.line.on { opacity: 1; transform: none; }
+.line h1, .line h2 { font: 400 clamp(42px, 4.6vw, 76px)/1 var(--serif); margin: 0; text-shadow: 0 4px 30px rgba(0,0,0,.35); }
+.line p { margin: 16px 0 0; font-size: 18px; text-shadow: 0 2px 16px rgba(0,0,0,.5); }
+.copy .btn { margin-top: 22px; opacity: 1; pointer-events: auto; }
+.progress { position: absolute; z-index: 3; left: clamp(16px, 4vw, 56px); right: clamp(16px, 4vw, 56px); bottom: 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; font-weight: 500; font-size: 14px; }
+.progress span { padding-top: 10px; border-top: 2px solid rgba(243,236,225,.3); opacity: .7; transition: opacity .4s, border-color .4s; }
+.progress span.on { border-color: var(--sand); opacity: 1; }
+
+/* choose your floor */
+.floors { padding: clamp(80px, 10vw, 140px) clamp(16px, 4vw, 56px); background: var(--ink); }
+.floors-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+h2.big { font: 400 clamp(46px, 6vw, 96px)/1 var(--serif); margin: 0; }
+.floors-head p { color: rgba(243,236,225,.7); margin: 0; max-width: 420px; }
+.picker { display: grid; grid-template-columns: 1fr 360px; gap: clamp(20px, 3vw, 40px); align-items: start; }
+.photo { position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 1536 / 1024; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.band { position: absolute; left: calc(var(--bl) * 100%); width: calc((var(--br) - var(--bl)) * 100%); border: 0; padding: 0; background: transparent; cursor: pointer; transition: background .3s, box-shadow .3s; }
+.band:hover, .band[aria-pressed="true"], .band:focus-visible { background: rgba(232,183,101,.28); box-shadow: inset 0 0 0 2px var(--gold), 0 0 40px rgba(232,183,101,.45); }
+.band b { position: absolute; right: 3%; top: 50%; transform: translateY(-50%); padding: 2px 10px; border-radius: 999px; background: var(--sand); color: var(--ink); font: 500 13px/1.6 var(--sans); opacity: 0; transition: opacity .3s; white-space: nowrap; }
+.band:hover b, .band[aria-pressed="true"] b { opacity: 1; }
+.card { position: sticky; top: 100px; padding: 28px; border-radius: 6px; background: #152231; }
+.card small { color: var(--gold); font-weight: 500; font-size: 15px; }
+.card h3 { font: 400 44px/1.05 var(--serif); margin: 6px 0 18px; }
+.card dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin: 0 0 22px; }
+.card dt { color: rgba(243,236,225,.6); }
+.card dd { margin: 0; font-weight: 500; }
+.card .price { font: 400 34px/1 var(--serif); margin-bottom: 20px; }
+.done { margin: 14px 0 0; color: var(--gold); }
+.chips { display: none; }
+footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 28px clamp(16px, 4vw, 56px); background: var(--ink); border-top: 1px solid rgba(243,236,225,.12); color: rgba(243,236,225,.6); }
+footer strong { font: 400 22px/1 var(--serif); color: var(--sand); }
+
+@media (max-width: 900px) {
+  .nav ul { display: none; }
+  .copy { top: 96px; transform: none; width: auto; right: 16px; }
+  .shot { object-position: 50% 50%; }
+  .scene::after { background: linear-gradient(rgba(14,22,32,.76), rgba(14,22,32,.35) 48%, transparent 75%, rgba(14,22,32,.6)); }
+  .progress { font-size: 12px; }
+  .picker { grid-template-columns: 1fr; }
+  .band b { display: none; }
+  /* floor bands are too thin to tap on a phone, so the floors also get 44px number buttons */
+  .chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+  .chips button { min-height: 44px; border: 1px solid rgba(243,236,225,.3); border-radius: 6px; background: none; font-weight: 500; }
+  .chips button[aria-pressed="true"] { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .card { position: static; }
+}
+@media (prefers-reduced-motion: reduce) { .line, .btn, .band { transition: none; } }
+.logo small { font: 500 11px var(--sans); letter-spacing: .24em; }
+.nav { background: linear-gradient(#07141b80, transparent); }
+.shot.dusk { filter: brightness(.35) saturate(.6); }
+.card .price { font-size: 24px; }
+#stay { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 8px; font-size:14px; }
+#stay input { display:block; box-sizing:border-box; width:100%; min-width:0; padding:9px 4px; background:#ffffff09; border:1px solid #ffffff52; border-radius:5px; color:inherit; color-scheme:dark; font:inherit; margin-top:5px; }
+#stay button { grid-column:1/-1; }
+@media(max-width:480px){ .card { padding:18px; } .nav .btn {padding:0 16px;} }
+@media(max-height:650px){.copy {top:80px; transform:none; width:min(90%,460px)} .line h1,.line h2 {font-size:36px} .line p {font-size:15px;margin-top:8px} .lines,.copy .btn {margin-top:10px} .progress {bottom:10px} }
+@media(max-height:460px){.copy .btn,.line p {display:none} }
+@media(max-width:900px) {
+  .clock { top:clamp(98px,14svh,140px); padding:10px 12px; font-size:9px; }
+  #clock { font-size:26px; }
+  .copy { top:clamp(176px,24svh,235px); }
+  .lines { margin-top:0; }
+}
+@media(max-height:540px) {
+  .clock { top:94px; padding:8px; font-size:8px; }
+  #clock { font-size:22px; }
+  .copy { top:96px; width:calc(100% - 154px); max-width:440px; transform:none; }
+  .line h1,.line h2 { font-size:clamp(26px,5vw,36px); }
+  .lines { margin-top:0; }
+}
+
+.amenity-link { display:inline-block; margin-top:24px; text-underline-offset:5px; }
+#amenities { background:var(--sand); color:var(--ink); padding:clamp(104px,9vw,144px) 6vw clamp(72px,8vw,134px); }
+.nav { background:linear-gradient(#0e1620b8,transparent); }
+.nav.solid { background:var(--ink); }
+.gallery-head { display:flex; align-items:center; gap:3vw; margin-bottom:clamp(30px,3.5vw,62px); }
+.gallery-head::after { content:""; height:1px; background:#ab875e80; flex:1; }
+.gallery-head svg { order:1; width:76px; color:#956939; }
+.gallery { display:grid; grid-template-columns:46% 26% 20%; gap:0 4%; align-items:center; touch-action:pan-y pinch-zoom; }
+.gallery article { display:contents; }
+.gallery figure { margin:0; grid-area:1/1; overflow:hidden; border-radius:3px min(13vw,210px) 3px 3px; }
+.gallery img { display:block; width:100%; height:100%; aspect-ratio:1.43; object-fit:cover; }
+.story { grid-area:1/2; }
+.gallery .portrait { grid-area:1/3; border-radius:999px 999px 4px 4px; align-self:end; margin-bottom:2vw; }
+.gallery .portrait img { aspect-ratio:4/5; }
+.gallery:focus-visible { outline:2px solid #926735; outline-offset:8px; }
+.gallery figure,.story { visibility:hidden; opacity:0; transition:opacity 1s ease-in-out,visibility 1s; }
+.gallery .story { transition:opacity .36s ease,visibility .36s; }
+.gallery [aria-hidden="false"] .story { transition-delay:.38s; }
+.gallery [aria-hidden="false"] :is(figure,.story) { visibility:visible; opacity:1; }
+.gallery h3 { font:400 clamp(32px,3.4vw,68px)/1.03 var(--serif); margin:0 0 20px; max-width:11ch; text-wrap:balance; }
+.gallery p { margin:0; color:#41494b; max-width:38ch; line-height:1.75; }
+
+
+
+
+.arrival { text-align:center; display:grid; justify-items:center; align-content:center; gap:26px; min-height:66svh; padding:100px 5vw; background:linear-gradient(#07101c99,#07101cbe),url(assets/bali-night.webp) center 87%/cover; color:#fff8eb; }
+.arrival small { text-transform:uppercase; letter-spacing:.24em; }
+.arrival h2 { max-width:16ch; text-wrap:balance; font:400 clamp(46px,6.3vw,106px)/1.04 var(--serif); margin:0; }
+@media(max-width:960px) {
+  .gallery-head svg { width:46px; }
+  .gallery-head h2 { font-size:clamp(36px,9vw,58px); }
+  .gallery { grid-template-columns:1fr; gap:26px; }
+  .gallery figure { grid-area:1/1; width:89%; margin-bottom:10vw; border-top-right-radius:20vw; }
+
+
+  .gallery .portrait { grid-area:1/1; width:35%; margin:0; justify-self:end; border:5px solid var(--sand); z-index:1; }
+  .story { grid-area:2/1; }
+  .gallery h3 { max-width:none; margin-bottom:12px; font-size:clamp(29px,7vw,42px); }
+  .gallery p { max-width:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .gallery figure,.gallery .story { transition:none; }
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top">Sela <small>BALI</small></a>
+  <ul><li><a href="#top">A day at Sela</a></li><li><a href="#floors">Suites</a></li><li><a href="#amenities">Amenities</a></li></ul>
+  <a class="btn" href="#floors">See rates</a>
+</header>
+
+<main id="top">
+  <div class="day-wrap" id="dayWrap">
+    <section class="scene" aria-label="A day at Sela Bali Hotel">
+      <img class="shot dawn" src="assets/bali-dawn.webp" alt="Sela Bali Hotel at dawn, with bronze balconies, twin rooftop canopies and a glass-fronted pool" width="1536" height="1024">
+      <img class="shot day" src="assets/bali-day.webp" alt="" width="1536" height="1024">
+      <img class="shot gold" src="assets/bali-gold.webp" alt="" width="1536" height="1024">
+      <img class="shot dusk" src="assets/bali-night.webp" alt="" width="1536" height="1024">
+      <img class="shot night" src="assets/bali-night.webp" alt="" width="1536" height="1024">
+      <div class="sky" aria-hidden="true"><div class="halo"></div><div class="glint"></div><div class="sun-clip"><div class="sun"></div></div></div>
+      <div class="clock"><time id="clock">06:40</time>Uluwatu, Bali</div>
+      <div class="copy">
+        <div class="lines">
+          <div class="line on"><h1>Above the surf</h1><p>Start with Bali coffee on your balcony. From the lobby, a palm-lined path leads straight to the sand.</p></div>
+          <div class="line"><h2>A long lunch</h2><p>Pause between swims for grilled fish, lime and a spoonful of sambal matah.</p></div>
+          <div class="line"><h2>The last wave</h2><p>From your balcony, follow the surfers back to shore as the sun slips into the Indian Ocean.</p></div>
+          <div class="line"><h2>After sunset</h2><p>Head up to the rooftop pool bar for a passion fruit cooler under the stars.</p></div>
+        </div>
+        <a class="btn" href="#floors">Find your suite</a>
+      </div>
+      <div class="progress" aria-hidden="true"><span class="on">Dawn</span><span>Midday</span><span>Golden hour</span><span>Night</span></div>
+    </section>
+  </div>
+
+  <section class="floors" id="floors">
+    <div class="floors-head"><h2 class="big">Choose your suite</h2><p>Select a floor to explore its suites and nightly rates. Breakfast for two is included.</p></div>
+    <div class="picker">
+      <div><div class="photo" id="photo"><img src="assets/bali-night.webp" alt="Sela Bali Hotel at night, all five suite levels lit" loading="lazy" width="1536" height="1024"></div><div class="chips" id="chips" aria-label="Hotel levels"></div></div>
+      <aside class="card" aria-live="polite">
+        <small id="fNo">Level 3</small>
+        <h3 id="fType">Ocean Suite</h3>
+        <dl><dt>Size</dt><dd id="fSize"></dd><dt>Bed</dt><dd id="fBeds"></dd><dt>Outside</dt><dd id="fOut"></dd><dt>Sleeps</dt><dd id="fCount"></dd></dl>
+        <div class="price" id="fPrice"></div>
+        <form id="stay">
+          <label>Check-in<input type="date" required id="arrival"></label>
+          <label>Check-out<input type="date" required id="departure"></label>
+          <button class="btn" type="submit" id="view">Calculate total</button>
+        </form>
+        <p class="done" id="done" hidden></p>
+        <a href="#amenities" class="amenity-link">Explore hotel amenities ↓</a>
+      </aside>
+    </div>
+  </section>
+  <section id="amenities" aria-labelledby="offers" aria-roledescription="carousel">
+    <div class="gallery-head">
+      <h2 class="big" id="offers">Life at Sela</h2>
+      <svg viewBox="0 0 80 44" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+        <path d="M1 33h78M12 38h56M25 43h30M22 33a18 18 0 0 1 36 0M40 1v10M24 5l5 9M56 5l-5 9M12 17l9 5M68 17l-9 5"/>
+      </svg>
+    </div>
+    <div class="gallery" tabindex="0" role="group" aria-label="Amenities. Use the left and right arrow keys to change slides." >
+      <article aria-hidden="false"><figure><img loading="lazy" src="assets/breakfast.webp" alt="Nasi goreng, tropical fruit and coffee on a teak table" width="1050" height="700"></figure><div class="story"><h3>Breakfast for two</h3><p>Every suite includes breakfast for two each morning. Try nasi goreng with a fried egg, fresh papaya and coffee from Bali.</p></div><figure class="portrait"><img loading="lazy" src="assets/friends.webp" alt="Two friends sharing coffee over breakfast" width="640" height="800"></figure></article>
+      <article aria-hidden="true"><figure><img loading="lazy" src="assets/gym.webp" alt="Free weights and cardio equipment facing the ocean" width="1050" height="700"></figure><div class="story"><h3>Oceanfront gym</h3><p>Watch the waves from a treadmill or settle in for a strength session with free weights. Gym access comes with your stay.</p></div><figure class="portrait"><img loading="lazy" src="assets/workout.webp" alt="Guest lifting weights beside the ocean" width="640" height="800"></figure></article>
+      <article aria-hidden="true"><figure><img loading="lazy" src="assets/beach.webp" alt="Palm-lined path opening onto the beach" width="1050" height="700"></figure><div class="story"><h3>Direct beach access</h3><p>Follow the path from the lobby through the palms to the beach. There’s no road to cross on the way to the water.</p></div><figure class="portrait"><img loading="lazy" src="assets/shore.webp" alt="A couple walking along the shoreline" width="640" height="800"></figure></article>
+      <article aria-hidden="true"><figure><img loading="lazy" src="assets/bar.webp" alt="Passion fruit drinks beside the rooftop infinity pool at sunset" width="1050" height="700"></figure><div class="story"><h3>Rooftop pool bar</h3><p>Take a dip in the infinity pool, then pull up a seat for sunset. The bar serves tropical cocktails and alcohol-free coolers.</p></div><figure class="portrait"><img loading="lazy" src="assets/bartender.webp" alt="Bartender serving a passion fruit cooler at sunset" width="640" height="800"></figure></article>
+      <div role="status" id="announcement" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
+    </div>
+  </section>
+  <section class="arrival" aria-labelledby="welcome">
+    <small>Uluwatu · Bali</small>
+    <h2 id="welcome">We look forward to welcoming you</h2>
+    <a class="btn" href="#floors">Plan your stay</a>
+  </section>
+</main>
+<footer><strong>Sela Bali Hotel</strong><span>Uluwatu, Bali · Concept hotel · Sample rates only</span></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const root = document.documentElement, wrap = $('dayWrap');
+const lines = [...document.querySelectorAll('.line')], marks = [...document.querySelectorAll('.progress span')];
+const clamp01 = v => Math.max(0, Math.min(1, v)), seg = (p, a, b) => clamp01((p - a) / (b - a));
+// clock follows the photos: 06:40 dawn, 13:00 midday, 19:30 golden hour, 21:10 dark, 22:30 all lights on
+const STOPS = [[0, 400], [.275, 780], [.55, 1170], [.66, 1270], [1, 1350]];
+const time = p => {
+  let k = 1; while (k < STOPS.length - 1 && p > STOPS[k][0]) k++;
+  const [p0, m0] = STOPS[k - 1], [p1, m1] = STOPS[k], m = Math.round(m0 + (m1 - m0) * clamp01((p - p0) / (p1 - p0)));
+  return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+};
+let phase = -1;
+const nav = document.querySelector('.nav');
+const scene = document.querySelector('.scene'), sky = scene.querySelector('.sky');
+const clockBox = scene.querySelector('.clock');
+const extension = document.createElement('div');
+extension.className = 'sky-extension';
+extension.setAttribute('aria-hidden','true');
+scene.querySelectorAll('.shot').forEach(photo => extension.append(photo.cloneNode()));
+scene.prepend(extension);
+function frame() {
+  nav.classList.toggle('solid', $('floors').getBoundingClientRect().top < 88);
+  const total = wrap.offsetHeight - innerHeight, p = clamp01(-wrap.getBoundingClientRect().top / total);
+  // short cross-fades, long holds: each time of day stays clearly itself for a while
+  root.style.setProperty('--o-day', seg(p, .15, .24).toFixed(3));
+  root.style.setProperty('--o-gold', seg(p, .4, .48).toFixed(3));
+  root.style.setProperty('--o-dusk', seg(p, .57, .63).toFixed(3));
+  // Fit the arc inside the visible crop and slip behind the roof at sunset.
+  const t = seg(p, 0, .55), up = Math.sin(Math.PI * t);
+  const span = .34 * scene.clientWidth / sky.offsetWidth;
+  const right = Math.min(span, (clockBox.offsetLeft - scene.clientWidth / 2 - 34) / sky.offsetWidth);
+  const sx = .5 - span + (span + right) * t;
+  const sy = .082 - .035 * up + .13 * seg(p, .49, .56);
+  root.style.setProperty('--sx', sx.toFixed(4));
+  root.style.setProperty('--sy', sy.toFixed(4));
+  root.style.setProperty('--ho', 1 - .7 * seg(p,.5,.56));
+  const warm = 1 - up; // low sun = deep orange, high sun = near white
+  root.style.setProperty('--sc', `rgb(255, ${Math.round(240 - 150 * warm)}, ${Math.round(200 - 170 * warm)})`);
+  root.style.setProperty('--so', (1 - seg(p, .55, .6)).toFixed(3));
+  root.style.setProperty('--go', ((.25 + .65 * warm) * (1 - seg(p, .52, .58))).toFixed(3));
+  // Reveal the lobby, then the five rows of suites.
+  root.style.setProperty('--lit', (-6 + 40 * seg(p,.62,.69) + 42 * seg(p,.69,.87) + 26 * seg(p,.87,.92)).toFixed(1) + '%');
+  $('clock').textContent = time(p);
+  const ph = p < .2 ? 0 : p < .44 ? 1 : p < .6 ? 2 : 3; // follows the photo that is on screen
+  root.style.setProperty('--fade', seg(p, .9, 1).toFixed(3));
+  if (ph !== phase) { phase = ph; lines.forEach((l, k) => l.classList.toggle('on', k === ph)); marks.forEach((m, k) => m.classList.toggle('on', k <= ph)); }
+}
+// the sun is hidden behind the building, the trees on the right and below the horizon (photo coordinates, 1536 x 1024)
+{
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1536 1024' preserveAspectRatio='none'><path fill-rule='evenodd' d='M0 0H1536V175L1367 272L1340 221V125L1315 108H914Q825 108 825 205H600L560 114L480 150L430 108H220Q180 108 180 146L195 230L0 180Z'/></svg>`;
+  root.style.setProperty('--sunmask', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+}
+addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
+addEventListener('resize', frame); frame();
+
+// Sample nightly rates in Indonesian rupiah, garden level first.
+const FLOORS = [
+  {t:'Garden Suite', s:'42 m²', b:'King or twins', o:'Garden balcony', n:'2 guests', p:2850000},
+  {t:'Palm Suite', s:'56 m²', b:'King', o:'Private balcony', n:'2 guests', p:3650000},
+  {t:'Ocean Suite', s:'72 m²', b:'King + daybed', o:'Ocean balcony', n:'3 guests', p:4850000},
+  {t:'Sunset Suite', s:'82 m²', b:'King + daybed', o:'Corner balcony', n:'3 guests', p:5650000},
+  {t:'Sela Suite', s:'110 m²', b:'King + twins', o:'Ocean terrace', n:'4 guests', p:7450000}
+];
+const LINES = [.24, .333, .415, .496, .578, .66];
+const rupiah = value => 'Rp' + value.toLocaleString('id-ID');
+const photo = $('photo'), N = FLOORS.length;
+FLOORS.forEach((fl, k) => {
+  const f = k + 1, top = LINES[N - f], bottom = LINES[N + 1 - f], b = document.createElement('button');
+  b.className = 'band'; b.type = 'button'; b.style.top = top * 100 + '%'; b.style.height = (bottom - top) * 100 + '%';
+  b.setAttribute('aria-label', `Level ${f}, ${fl.t}`); b.innerHTML = `<b>Level ${f}</b>`;
+  const pick = () => show(f); if (matchMedia('(hover: hover)').matches) b.addEventListener('mouseenter', pick); b.addEventListener('focus', pick); b.addEventListener('click', pick);
+  photo.append(b);
+});
+const bands = [...photo.querySelectorAll('.band')];
+$('chips').innerHTML = FLOORS.map((_, k) => `<button type="button" data-f="${k + 1}" aria-label="Level ${k + 1}">${k + 1}</button>`).join('');
+const chips = [...document.querySelectorAll('#chips button')];
+chips.forEach(c => c.onclick = () => show(+c.dataset.f));
+function show(f) {
+  const fl = FLOORS[f - 1];
+  $('fNo').textContent = `Level ${f}`; $('fType').textContent = fl.t; $('fSize').textContent = fl.s; $('fBeds').textContent = fl.b; $('fOut').textContent = fl.o;
+  $('fCount').textContent = fl.n; $('fPrice').textContent = rupiah(fl.p) + ' / night';
+  bands.forEach((b, k) => b.setAttribute('aria-pressed', k === f - 1)); chips.forEach((c, k) => c.setAttribute('aria-pressed', k === f - 1));
+  $('done').hidden = true; cur = f;
+}
+let cur = 3;
+show(cur);
+const arrival = $('arrival'), departure = $('departure');
+const iso = ms => new Date(ms).toISOString().slice(0,10);
+const day = 86400000;
+arrival.min = iso(Date.now() + 8 * 3600000);
+function updateDates() {
+  departure.min = iso(Date.parse(arrival.value || arrival.min) + day);
+  if (departure.value < departure.min) departure.value = departure.min;
+}
+arrival.value = arrival.min;
+updateDates();
+arrival.onchange = updateDates;
+$('stay').oninput = () => $('done').hidden = true;
+$('stay').onsubmit = event => {
+  event.preventDefault();
+  const nights = (departure.valueAsNumber - arrival.valueAsNumber) / day;
+  const room = FLOORS[cur - 1];
+  $('done').textContent = room.t + ' · ' + nights + (nights === 1 ? ' night' : ' nights') + ' · ' + rupiah(nights * room.p) + '. This is an estimate. No room has been booked.';
+  $('done').hidden = false;
+};
+
+const gallery = document.querySelector('.gallery');
+const slides = [...gallery.querySelectorAll('article')];
+let currentSlide = 0;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let paused = motion.matches, visible = false, timer;
+function scheduleSlide() {
+  clearTimeout(timer);
+  if (visible && !paused && !document.hidden) {
+    timer = setTimeout(() => moveSlide(1, true), 6000);
+  }
+}
+motion.addEventListener('change', () => { paused = motion.matches; scheduleSlide(); });
+document.addEventListener('visibilitychange', scheduleSlide);
+new IntersectionObserver(([entry]) => {
+  visible = entry.intersectionRatio >= .25;
+  scheduleSlide();
+}, {threshold: .25}).observe(gallery);
+function moveSlide(step, automatic = false) {
+  currentSlide = (currentSlide + step + slides.length) % slides.length;
+  slides.forEach((slide,i) => slide.setAttribute('aria-hidden', i !== currentSlide));
+  if (!automatic) $('announcement').textContent = slides[currentSlide].innerText;
+  scheduleSlide();
+}
+
+gallery.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  e.preventDefault();
+  moveSlide(e.key === 'ArrowLeft' ? -1 : 1);
+});
+let start;
+gallery.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'touch' || e.target.closest('button')) return;
+  start = e;
+  gallery.setPointerCapture(e.pointerId);
+});
+gallery.addEventListener('pointercancel', () => start = null);
+gallery.addEventListener('pointerup', e => {
+  if (!start || start.pointerId !== e.pointerId) return;
+  const dx = e.clientX - start.clientX, dy = e.clientY - start.clientY;
+  start = null;
+  if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) moveSlide(dx < 0 ? 1 : -1);
+});
+</script>
+</body>
+</html>
